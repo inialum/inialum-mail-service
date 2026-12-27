@@ -20,6 +20,7 @@ import {
 	SendApi422ErrorSchemaV1,
 	SendApi500ErrorSchemaV1,
 } from '../../../libs/api/v1/schema/send'
+import { validationHook } from '../../../libs/api/v1/validationIssues'
 import { acceptDistribution } from '../../../libs/distribution/accept'
 import {
 	getDistribution,
@@ -252,21 +253,6 @@ const listRecipientsRoute = createRoute({
 	},
 })
 
-const validationHook = (
-	result: { success: boolean; error?: { issues: unknown } },
-	c: Context,
-) => {
-	if (!result.success) {
-		return c.json(
-			{
-				message: 'Validation error',
-				issues: result.error?.issues,
-			},
-			400,
-		)
-	}
-}
-
 distributionsApiV1.openapi(
 	postRoute,
 	async (c) => {
@@ -294,7 +280,7 @@ distributionsApiV1.openapi(
 			202,
 		)
 	},
-	validationHook,
+	(result, c) => validationHook(result, c),
 )
 
 distributionsApiV1.openapi(listRoute, async (c) => {

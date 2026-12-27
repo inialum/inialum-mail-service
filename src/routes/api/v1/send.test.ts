@@ -1,6 +1,5 @@
 import type { StoredResponse } from 'hono-idempotency'
 import { type MemoryStore, memoryStore } from 'hono-idempotency/stores/memory'
-import type { ZodError } from 'zod'
 
 import {
 	SendApi400ErrorSchemaV1,
@@ -268,7 +267,7 @@ describe('API v1', () => {
 					path: ['body', 'text'],
 					received: 'undefined',
 				},
-			] as ZodError['issues'],
+			],
 		})
 	})
 })

@@ -1,5 +1,3 @@
-import type { ZodError } from 'zod'
-
 import type { SendMultipleApiRequestV1 } from '../../../libs/api/v1/schema/sendMultiple'
 import { acceptDistribution } from '../../../libs/distribution/accept'
 import { getCampaignStatus } from '../../../libs/mail/campaignStore'
@@ -121,7 +119,7 @@ describe('API v1 send-multiple', () => {
 					path: ['body', 'text'],
 					received: 'undefined',
 				},
-			] as ZodError['issues'],
+			],
 		})
 	})
 
@@ -157,7 +155,7 @@ describe('API v1 send-multiple', () => {
 					message: 'Maximum 400 recipients are allowed',
 					path: ['to'],
 				},
-			] as ZodError['issues'],
+			],
 		})
 	})
 

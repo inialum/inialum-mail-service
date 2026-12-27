@@ -14,6 +14,7 @@ import {
 	type SendApiRequestV1,
 	SendApiResponseSchemaV1,
 } from '../../../libs/api/v1/schema/send'
+import { validationHook } from '../../../libs/api/v1/validationIssues'
 import { getExistingSentOutcome } from '../../../libs/distribution/indexRecipient'
 import {
 	createSyncDistribution,
@@ -246,17 +247,7 @@ sendApiV1.openapi(
 		}
 		return c.json({ status: 'ok' }, 200)
 	},
-	(result, c) => {
-		if (!result.success) {
-			return c.json(
-				{
-					message: 'Validation error',
-					issues: result.error.issues,
-				},
-				400,
-			)
-		}
-	},
+	(result, c) => validationHook(result, c),
 )
 
 export { sendApiV1 }
