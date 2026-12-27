@@ -4,7 +4,7 @@ import {
 	SendEmailCommand,
 	type SendEmailCommandInput,
 } from '@aws-sdk/client-sesv2'
-import { encodeWord } from 'libmime'
+import libmime from 'libmime'
 
 import { DEFAULT_AWS_REGION } from '../../constants/aws'
 import { DEFAULT_MAIL_FROM_NAME } from '../../constants/mail'
@@ -41,7 +41,7 @@ export const sendEmailWithSES = async (
 	endpoint?: string,
 	options: SendEmailWithSESOptions = {},
 ) => {
-	const from = `${encodeWord(DEFAULT_MAIL_FROM_NAME)} <${fromAddress}>`
+	const from = `${libmime.encodeWord(DEFAULT_MAIL_FROM_NAME)} <${fromAddress}>`
 
 	const toAddress = toAddresses[0]
 

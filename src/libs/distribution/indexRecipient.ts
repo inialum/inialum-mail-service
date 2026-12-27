@@ -191,7 +191,7 @@ export const reconcileRecipientOutcome = async (
 		.where(eq(recipients.id, outcome.recipientId))
 		.limit(1)
 
-	if (!row || row.status !== 'pending') {
+	if (row?.status !== 'pending') {
 		return false
 	}
 

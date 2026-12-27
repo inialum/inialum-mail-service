@@ -80,14 +80,14 @@ The generated token uses `TOKEN_SECRET` (defined in `.dev.vars`) as the secret.
 
 Bulk send (`POST /api/v1/send-multiple`) writes campaign state and failure evidence to R2 bucket `inialum-mail-service-logs` (`MAIL_LOGS_BUCKET`). Error notification is best-effort only — use R2 (and Workers Observability) as the source of truth.
 
-| What you want | Where to look |
-| --- | --- |
-| Which recipient finally failed | `{env}/logs/campaigns/failures/{YYYY-MM-DD}/{campaignId}-{recipient}-attempt{N}.json` |
-| Campaign totals (sent / failed) | `{env}/state/campaigns/{campaignId}/status.json` or `GET /api/v1/distributions/:id` |
-| Recipient terminal result | `{env}/outcomes/{campaignId}/{recipientId}.json` |
-| Distribution body | `{env}/state/distributions/{distributionId}/manifest.json` |
-| Where a chunk stopped | `{env}/state/campaigns/{campaignId}/chunks/{chunkIndex}.json` (`nextRecipientOffset`) + recipients in `manifest.json` |
-| Campaign accepted | `{env}/logs/campaigns/accepted/{YYYY-MM-DD}/{campaignId}.json` |
+| What you want                   | Where to look                                                                                                         |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Which recipient finally failed  | `{env}/logs/campaigns/failures/{YYYY-MM-DD}/{campaignId}-{recipient}-attempt{N}.json`                                 |
+| Campaign totals (sent / failed) | `{env}/state/campaigns/{campaignId}/status.json` or `GET /api/v1/distributions/:id`                                   |
+| Recipient terminal result       | `{env}/outcomes/{campaignId}/{recipientId}.json`                                                                      |
+| Distribution body               | `{env}/state/distributions/{distributionId}/manifest.json`                                                            |
+| Where a chunk stopped           | `{env}/state/campaigns/{campaignId}/chunks/{chunkIndex}.json` (`nextRecipientOffset`) + recipients in `manifest.json` |
+| Campaign accepted               | `{env}/logs/campaigns/accepted/{YYYY-MM-DD}/{campaignId}.json`                                                        |
 
 Example failure object key:
 
