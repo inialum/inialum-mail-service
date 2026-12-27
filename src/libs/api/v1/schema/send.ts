@@ -7,7 +7,8 @@ export const MailBodyContentSchema = z
 	.object({
 		text: z
 			.string({
-				required_error: 'This field is required',
+				error: (issue) =>
+					issue.input === undefined ? 'This field is required' : undefined,
 			})
 			.openapi({
 				example: 'Body content in plain text',
@@ -31,7 +32,8 @@ export const SendApiRequestSchemaV1 = z
 		}),
 		subject: z
 			.string({
-				required_error: 'This field is required',
+				error: (issue) =>
+					issue.input === undefined ? 'This field is required' : undefined,
 			})
 			.openapi({
 				example: 'This is a subject',

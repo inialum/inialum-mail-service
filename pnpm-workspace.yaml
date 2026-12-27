@@ -3,3 +3,9 @@ allowBuilds:
   esbuild: true
   sharp: false
   workerd: true
+overrides:
+  'esbuild@0.18.20': ^0.25.12
+  'sharp@<0.35.5': ^0.35.6
+  'undici@7': ^7.30.1
+  'ws@8': ^8.23.1
+  'zod@4': ^4.6.7

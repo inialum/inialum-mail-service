@@ -21,7 +21,8 @@ export const SendMultipleApiRequestSchemaV1 = z
 			}),
 		subject: z
 			.string({
-				required_error: 'This field is required',
+				error: (issue) =>
+					issue.input === undefined ? 'This field is required' : undefined,
 			})
 			.openapi({
 				example: 'This is a subject',

@@ -11,6 +11,7 @@ import {
 	SendMultipleStatusApi404ErrorSchemaV1,
 	SendMultipleStatusApiResponseSchemaV1,
 } from '../../../libs/api/v1/schema/sendMultiple'
+import { validationIssues } from '../../../libs/api/v1/validationIssues'
 import { acceptDistribution } from '../../../libs/distribution/accept'
 import { getCampaignStatus } from '../../../libs/mail/campaignStore'
 import { generateMessageId } from '../../../libs/mail/r2Logger'
@@ -122,7 +123,10 @@ sendMultipleApiV1.openapi(
 			return c.json(
 				{
 					message: 'Validation error',
-					issues: result.error.issues,
+					issues: validationIssues(
+						result.error,
+						'data' in result ? result.data : undefined,
+					),
 				},
 				400,
 			)
