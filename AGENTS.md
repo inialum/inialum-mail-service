@@ -102,3 +102,9 @@ When implementing changes, make sure to:
 2. Run `pnpm run lint`, `pnpm run typecheck`, and `pnpm run test`.
 3. Regenerate Worker types after Wrangler binding changes:
    - `pnpm run gen:cf-types`
+
+## GitHub Actions
+
+Install the [GitHub CLI extension](https://github.com/github/gh-actions-lock) once with `gh extension install github/gh-actions-lock`.
+
+After adding, removing, or renaming workflows or changing `uses:`, run `gh actions-lock` and then `gh actions-lock --verify`. Review and commit any workflow rewrites together with `.github/workflows/actions.lock` so CI verifies the same action references.
