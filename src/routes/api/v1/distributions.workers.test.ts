@@ -84,6 +84,56 @@ describe('distribution history API', () => {
 		expect(response.status).toBe(401)
 	})
 
+	test('keeps v1 validation errors for malformed distribution fields', async () => {
+		const response = await requestApi('/api/v1/distributions', {
+			method: 'POST',
+			headers: await authHeaders(crypto.randomUUID()),
+			body: JSON.stringify({
+				...distributionBody(1),
+				kind: 'unknown',
+				source: '',
+				body: { text: 42 },
+				recipients: [{ email: 'bad' }],
+			}),
+		})
+		expect(response.status).toBe(400)
+		expect(await response.json()).toEqual({
+			message: 'Validation error',
+			issues: [
+				{
+					code: 'invalid_enum_value',
+					options: ['transactional', 'marketing'],
+					received: 'unknown',
+					path: ['kind'],
+					message:
+						"Invalid enum value. Expected 'transactional' | 'marketing', received 'unknown'",
+				},
+				{
+					code: 'too_small',
+					minimum: 1,
+					type: 'string',
+					inclusive: true,
+					exact: false,
+					message: 'String must contain at least 1 character(s)',
+					path: ['source'],
+				},
+				{
+					code: 'invalid_type',
+					expected: 'string',
+					received: 'number',
+					message: 'Expected string, received number',
+					path: ['body', 'text'],
+				},
+				{
+					code: 'invalid_string',
+					validation: 'email',
+					message: 'Invalid email address',
+					path: ['recipients', 0, 'email'],
+				},
+			],
+		})
+	})
+
 	test('rejects an empty recipient list', async () => {
 		const response = await requestApi('/api/v1/distributions', {
 			method: 'POST',
