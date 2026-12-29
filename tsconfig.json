@@ -8,7 +8,7 @@
 		"skipLibCheck": true,
 		"resolveJsonModule": true,
 		"lib": ["esnext"],
-		"types": ["vitest/globals", "@cloudflare/vitest-pool-workers/types"],
+		"types": ["vitest/globals", "@cloudflare/vitest-plugin/types"],
 		"jsx": "react-jsx",
 		"jsxImportSource": "hono/jsx"
 	},

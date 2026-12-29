@@ -14,7 +14,6 @@ export class SESApiError extends Error {
 		this.prototype.name = 'SESApiError'
 	}
 
-	// biome-ignore lint/complexity/noUselessConstructor: This constructor is necessary to set the name of the error
 	constructor(message: string, options?: ErrorOptions) {
 		super(message, options)
 	}

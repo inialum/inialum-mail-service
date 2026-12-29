@@ -18,11 +18,7 @@ export type MailCampaignManifest = {
 }
 
 export type MailCampaignStatusType =
-	| 'accepted'
-	| 'processing'
-	| 'completed'
-	| 'partial_failed'
-	| 'failed'
+	'accepted' | 'processing' | 'completed' | 'partial_failed' | 'failed'
 
 export type MailCampaignStatus = {
 	environment: string
