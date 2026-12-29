@@ -197,7 +197,7 @@ importers:
         version: 3.1197.0
       '@hono/zod-openapi':
         specifier: ^1.6.4
-        version: 1.7.0(hono@5.0.6)(zod@4.6.7)
+        version: 1.6.5(hono@5.0.6)(zod@4.6.7)
       '@inialum/error-notification-service-hono-middleware':
         specifier: ^0.5.0
         version: 0.5.0(hono@5.0.6)
@@ -211,8 +211,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.6
       hono-idempotency:
-        specifier: ^0.9.1
-        version: 0.9.1(hono@5.0.6)
+        specifier: ^0.11.0
+        version: 0.11.0(hono@5.0.6)
       libmime:
         specifier: ^5.4.2
         version: 5.6.5
@@ -995,11 +995,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@hono/zod-openapi@1.7.0':
-    resolution: {integrity: sha512-D+RiCtLq3mMAgbxBnIggm/e8gXaT3vyN7YWmW2VqCVm9k2VZuFMSHB+5IEQ7CjdUbUzDBXco7LLLvZbTw6HVGg==}
+  '@hono/zod-openapi@1.6.5':
+    resolution: {integrity: sha512-Yj8QSuo8YLVKPLg5gGvPXcLZPH9Sy26GAzbeYkaDJSt3TWGJ7kSpVwPXvU4tjDj/2ZjlejKdUUzJbGdiBxr48A==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
-      hono: '>=4.13.18'
+      hono: '>=4.10.0'
       zod: ^4.6.7
 
   '@hono/zod-validator@0.9.2':
@@ -2116,11 +2116,11 @@ packages:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
 
-  hono-idempotency@0.9.1:
-    resolution: {integrity: sha512-6+jMpgtXl0mHbvItp573WwUBoEBejhM+6sKygtjdBjNfWrUpGoFYxjyn6AKhsCC80Ct5wZCENPz2C0RBWGuzfg==}
+  hono-idempotency@0.11.0:
+    resolution: {integrity: sha512-lHuvJ8DT/bDFK9c28fwf/KimttMLMX7AKYk4QeZPI/Fj4WpJyzl92xPuYxwjvoYXJniUAAFP5KmiAmfx0WtWYA==}
     engines: {node: '>=22'}
     peerDependencies:
-      hono: '>=4.12.27'
+      hono: '>=4.13.7'
       hono-problem-details: '>=0.1.0'
     peerDependenciesMeta:
       hono-problem-details:
@@ -3715,7 +3715,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@hono/zod-openapi@1.7.0(hono@5.0.6)(zod@4.6.7)':
+  '@hono/zod-openapi@1.6.5(hono@5.0.6)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.3.0(zod@4.6.7)
       '@hono/zod-validator': 0.9.2(hono@5.0.6)(zod@4.6.7)
@@ -4767,7 +4767,7 @@ snapshots:
 
   he@1.2.0: {}
 
-  hono-idempotency@0.9.1(hono@5.0.6):
+  hono-idempotency@0.11.0(hono@5.0.6):
     dependencies:
       hono: 5.0.6
 

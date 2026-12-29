@@ -31,7 +31,7 @@
 		"@inialum/error-notification-service-javascript-sdk": "^0.5.0",
 		"drizzle-orm": "^0.45.2",
 		"hono": "^5.0.3",
-		"hono-idempotency": "^0.9.1",
+		"hono-idempotency": "^0.11.0",
 		"libmime": "^5.4.2",
 		"ulidx": "^2.4.1",
 		"zod": "^4.6.7"
