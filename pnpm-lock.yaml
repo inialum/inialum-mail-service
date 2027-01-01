@@ -211,8 +211,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.6
       hono-idempotency:
-        specifier: ^0.9.1
-        version: 0.9.1(hono@5.0.6)
+        specifier: ^0.11.1
+        version: 0.11.1(hono@5.0.6)
       libmime:
         specifier: ^5.4.2
         version: 5.6.5
@@ -2116,11 +2116,11 @@ packages:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
 
-  hono-idempotency@0.9.1:
-    resolution: {integrity: sha512-6+jMpgtXl0mHbvItp573WwUBoEBejhM+6sKygtjdBjNfWrUpGoFYxjyn6AKhsCC80Ct5wZCENPz2C0RBWGuzfg==}
+  hono-idempotency@0.11.1:
+    resolution: {integrity: sha512-T7tl4oIBAUvKCqhybfhidzzfAUzUqC5EINvBtuvtNV7Ko8buMNOLx1EudtTAY6/vBNmkDXa3LAJXx7wRq8Hycw==}
     engines: {node: '>=22'}
     peerDependencies:
-      hono: '>=4.12.27'
+      hono: '>=4.13.7'
       hono-problem-details: '>=0.1.0'
     peerDependenciesMeta:
       hono-problem-details:
@@ -2549,6 +2549,7 @@ packages:
 
   openapi-typescript@7.13.0:
     resolution: {integrity: sha512-EFP392gcqXS7ntPvbhBzbF8TyBA+baIYEm791Hy5YkjDYKTnk/Tn5OQeKm5BIZvJihpp8Zzr4hzx0Irde1LNGQ==}
+    deprecated: openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.
     hasBin: true
     peerDependencies:
       typescript: ^5.x
@@ -4767,7 +4768,7 @@ snapshots:
 
   he@1.2.0: {}
 
-  hono-idempotency@0.9.1(hono@5.0.6):
+  hono-idempotency@0.11.1(hono@5.0.6):
     dependencies:
       hono: 5.0.6
 
